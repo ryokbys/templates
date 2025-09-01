@@ -1,0 +1,19 @@
+.phony: clean veryclean run init save
+SHELL = /bin/bash
+
+clean:
+	rm -f in.vars.optzer.[1-9]* *~
+
+veryclean: clean
+	rm -rf out.* subdir_*
+
+init: veryclean
+	rm -f db.*
+
+run:
+	optzer --nproc 4 --random-seed 42 2>&1 | tee out.optzer
+
+resdir := result_$(shell date "+%y%m%d_%H%M")
+save:
+	mkdir -p $(resdir)
+	cp -r in.* out.* data.* db.* pmdini* subjob.sh makefile best_data $(resdir)/

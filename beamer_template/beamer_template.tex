@@ -1,0 +1,118 @@
+\documentclass[%
+  unicode, % 日本語用には必要らしい
+  % dvipdfmx, %
+  mathserif, %
+  m, % Place text of slides at the vertical top of the slides
+  % handout, % for printing slides
+  % aspectratio=169,
+  10pt, %
+  compress,
+  unknownkeysallowed
+]{beamer}
+
+\usepackage{luatexja}% 日本語にしたい
+\usepackage[haranoaji,deluxe]{luatexja-preset}% フォント指定
+\renewcommand{\kanjifamilydefault}{\gtdefault}% 既定をゴシック体に
+
+\usetheme[numbering=fraction]{metropolis}
+
+\definecolor{Purple}{HTML}{911146}
+\definecolor{Orange}{HTML}{CF4A30}
+% Theme colors are derived from these two elements
+\setbeamercolor{alerted text}{fg=Orange}
+% ... however you can of course override styles of all elements
+\setbeamercolor{frametitle}{bg=Purple}
+% \setbeamertemplate{frame footer}{令和4年度 公開講座}
+
+
+\title[Footer title]{Title}
+\subtitle{Subtitle}
+\author[RK]{Ryo KOBAYASHI}
+
+\institute[NITech]
+{
+名古屋工業大学 物理工学科 応用物理分野\\
+2号館502B室\\
+kobayashi.ryo@nitech.ac.jp
+}
+\date{\today}
+%\titlegraphic{\includegraphics[height=1.5cm]{NIT_Logo.eps}}
+
+%%%%% DOCUMENT %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{amsmath}	% required for `\equation*' (yatex added)
+\begin{document}
+
+\begin{frame}[plain,b]
+ \titlepage
+\end{frame}
+
+%\usebackgroundtemplate{\includegraphics[width=\paperwidth]{NIT_bg.eps}}
+
+\begin{frame}{Outline}
+ \tableofcontents
+\end{frame}
+
+% \include{comment}
+
+
+ \section{Section}
+  \subsection{Subsection}
+
+  \begin{frame}[fragile]{Blocks}
+
+   \begin{columns}[c]
+    \begin{column}{.4\textwidth}
+     \metroset{block=fill}
+
+     \begin{block}{block}
+      Default block
+     \end{block}
+
+     \begin{alertblock}{alertblock}
+      Alert block
+     \end{alertblock}
+
+     \begin{exampleblock}{exampleblock}
+      Example block
+     \end{exampleblock}
+    \end{column}
+    %
+    \begin{column}{.55\textwidth}
+     \begin{block}{block}
+      Default block
+     \end{block}
+
+     \begin{alertblock}{alertblock}
+      Alertblock,
+     \end{alertblock}
+
+     \begin{exampleblock}{exampleblock}
+      Example block and math
+      \begin{equation*}
+       E = mc^2
+      \end{equation*}
+     \end{exampleblock}
+    \end{column}
+   \end{columns}
+
+  \end{frame}
+
+  \begin{frame}[fragile]{Image and lists}
+   \begin{columns}[c]
+    \begin{column}{.4\textwidth}
+     \centering
+     \includegraphics[keepaspectratio,width=.8\textwidth]{NIT_Logo.pdf}
+    \end{column}
+    %
+    \begin{column}{.55\textwidth}
+     \begin{itemize}
+      \setlength{\itemsep}{1cm}
+      \item item 1
+      \item item 2
+     \end{itemize}
+    \end{column}
+   \end{columns}
+
+  \end{frame}
+
+\end{document}

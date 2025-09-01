@@ -1,0 +1,107 @@
+\documentclass[%
+ amsmath,amssymb,
+ aps,
+ prb,
+ reprint,
+ %preprint,
+ %twocolumn,
+ superscriptaddress, 
+ showpacs,
+]{revtex4-2}
+%\documentclass[prb,twoside,twocolumn,a4paper,superscriptaddress,showpacs]{revtex4}
+
+\setcitestyle{super}
+\usepackage{graphicx}
+%\usepackage{amsmath}
+%\usepackage{eulervm}
+%\usepackage{enumitem}
+%\usepackage{url}
+%\usepackage{color}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{multirow}
+
+\include{preambles}
+
+%\SectionNumbersOn
+
+\begin{document}
+
+%-----AUTHORS
+\author{Ryo Kobayashi}
+\email{kobayashi.ryo@nitech.ac.jp}
+\affiliation{Department of Physical Science and Engineering, Nagoya Institute of Technology, Gokiso-cho, Showa-ku, Nagoya 466-8555, Japan}
+
+%-----TITLE
+\title{Titile of this journal paper}
+
+%-----ABSTRACT
+\begin{abstract}
+ Abstract of this journal paper.
+\end{abstract}
+
+%-----PACS number
+% 07.05.Tp: Computer modeling and simulation
+% 34.20.Cf: interatomic potentials
+% 31.15.B-: approximate calculation for ab initio calculations
+% 61.20.Ja: MD calculation in liquid structure modeling
+% \pacs{07.05.Tp, 34.20.Cf, 31.15.B-, 61.20.Ja}
+
+\keywords{semi-colon; separated; keywords}
+
+\maketitle
+
+ \section{Introduction}\label{sec:intro}
+
+ %%% [広い観点からの研究の位置づけ]
+
+ %%% [少し狭い範囲]
+
+ %%% [先行研究への言及と課題]
+
+ %%% [本研究の主張と本論文の構成]
+
+ \section{Method}\label{sec:method}
+
+  \subsection{Method 1}\label{sec:method-1}
+
+  \subsection{Method 2}\label{sec:method-2}
+
+ 
+ \section{Results}\label{sec:results}
+
+  \subsection{Result 1}\label{sec:result-1}
+
+
+  \begin{figure}[tbp]
+   \centering
+   \includegraphics[keepaspectratio,width=.4\textwidth]{./figs/some_figure.pdf}
+   \caption{Figure caption shoud be placed below the figure.}
+   \label{fig:some}
+  \end{figure}
+
+
+  \begin{table*}[tb]
+   \caption{Caption of a table should be placed above the table.}
+   \begin{tabular*}{.8\textwidth}{@{\extracolsep{\fill} }lllll}
+    \toprule
+    Al                  & Exp/{\itshape ab initio} & Jelinek & Kim & NN \\
+    \midrule
+    $a\ (\text{\AA })$  &   4.05\cite{Ong2013-kw}, {\itshape 4.045}   & 4.048   &   4.047    &   4.045 \\ 
+    \bottomrule
+   \end{tabular*}
+   \label{tab:table}
+  \end{table*}
+  
+
+ \section{Conclusion}\label{sec:conclusion}
+ Conclusion of this work should be drawn here.
+ 
+ \section*{Acknowledgement}
+
+ % \input{refs.tex}
+ \bibliographystyle{apsrev}
+ \bibliography{reference}
+
+
+\end{document}

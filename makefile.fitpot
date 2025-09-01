@@ -1,0 +1,34 @@
+.phony: clean veryclean run extract save test
+
+clean:
+	rm -f in.vars.fitpot.[0-9]* smpl_list.txt out.{iter,energy,force,stress} out.*fin
+	rm -f *~ fp_* err*
+
+veryclean: clean
+	rm -f out.fitpot
+
+NP = 2
+NOMP = 1
+run:
+	OMP_NUM_THREADS=1 mpirun -np $(NP) ~/src/nap/fitpot/fitpot | tee out.fitpot
+
+test:
+	@/bin/bash ./test_result.sh > /dev/null || (echo " FAIL: examples/fitpot_DNN_SiO" && exit 1)
+	@echo " PASS: examples/fitpot_DNN_SiO"
+
+smpl_list:
+	grep -v "#" out.erg.trn.fin | awk '{printf("%s  1\n", $$3)}' > smpl_list.txt
+	grep -v "#" out.erg.tst.fin | awk '{printf("%s  2\n", $$3)}' >> smpl_list.txt
+
+
+extract: out.fitpot
+	grep 'iter,' out.fitpot > out.iter
+	grep 'ENERGY:' out.fitpot > out.energy
+	grep 'FORCE:' out.fitpot > out.force
+	grep 'STRESS:' out.fitpot > out.stress
+
+resdir := result_$(shell date "+%y%m%d_%H%M")
+save: smpl_list
+	mkdir -p $(resdir)
+	cp -f in.{fitpot,params.uf3} in.vars.fitpot in.vars.fitpot.{best,fin} $(resdir)/
+	cp -f out.{erg,frc,strs}.{trn,tst}.fin out.fitpot smpl_list.txt makefile $(resdir)/

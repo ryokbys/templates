@@ -1,0 +1,6 @@
+exclude: []
+include: []
+option:
+- -avzh
+remote_dir: templates/
+remote_host: romeo03

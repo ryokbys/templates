@@ -1,0 +1,16 @@
+.phony: clean veryclean save
+
+# remote := romeo02
+# remotedir := 190902_LPO/fitpot/linreg/chebyshev
+
+clean:
+	rm -f CHG* WAVE* DOSCAR EIGENVAL IBZKPT ICONST PCDAT REPORT XDATCAR
+	rm -f *~
+
+veryclean: clean
+	rm -f out.vasp CONTCAR OSZICAR OUTCAR vasprun.xml*
+
+resdir := result_$(shell date "+%y%m%d_%H%M")
+save:
+	mkdir -p $(resdir)
+	cp OUTCAR vasprun.xml OSZICAR CONTCAR INCAR POSCAR KPOINTS POTCAR $(resdir)/

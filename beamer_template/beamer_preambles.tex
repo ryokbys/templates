@@ -1,0 +1,203 @@
+\usetheme{Boadilla}
+\usecolortheme{NIT}
+
+\definecolor{RKblue}{RGB}{10,100,180}
+\definecolor{RKred}{RGB}{220,50,50}
+\definecolor{RKgreen}{RGB}{20,120,20}
+\definecolor{RKdarkgray}{RGB}{40,40,40}
+\definecolor{RKlightgray}{RGB}{240,240,240}
+%\setbeamercolor*{item}{fg=RKred}
+
+\usefonttheme[onlymath]{serif}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+\setbeamertemplate{enumerate item}[default]
+\setbeamertemplate{enumerate subitem}[default]
+\setbeamertemplate{enumerate subsubitem}[default]
+
+%...Make the itemize bullets pixelated ``>'', which requires tikz
+%...See https://blog.hamaluik.ca/posts/better-beamer-themes/
+\usepackage{tikz}
+\setbeamertemplate{itemize item}{
+    \tikz{
+        \draw[fill=RKblue,draw=none] (0, 0) rectangle(0.1, 0.1);
+        \draw[fill=RKblue,draw=none] (0.1, 0.1) rectangle(0.2, 0.2);
+        \draw[fill=RKblue,draw=none] (0, 0.2) rectangle(0.1, 0.3);
+    }
+}
+\setlength{\labelsep}{2.5pt}
+%\setlength{\leftmargini}{.5cm}
+\setlength{\leftmarginii}{.3cm}
+\setlength{\leftmarginiii}{.3cm}
+%\setbeamertemplate{itemize item}[square]
+\setbeamertemplate{itemize subitem}[circle]
+\setbeamertemplate{itemize subsubitem}[triangle]
+
+%.....table of contents
+%\setbeamercolor{section in toc}{fg=RKred,bg=white}
+\setbeamertemplate{section in toc}{%
+\Large\bfseries\hspace{1em}\inserttocsectionnumber.~\inserttocsection}
+\setbeamercolor{subsection in toc}{fg=black,bg=white}
+\setbeamertemplate{subsection in toc}{%
+%\Large\hspace{2.2em}{\color{RKred}\inserttocsectionnumber.\inserttocsubsectionnumber.}~\inserttocsubsection\par}
+\Large\hspace{2.2em}{\inserttocsectionnumber.\inserttocsubsectionnumber.}~\inserttocsubsection\par}
+
+\setbeamerfont*{itemize/enumerate body}{size=\normalsize}
+\setbeamerfont*{itemize/enumerate subbody}{parent=itemize/enumerate body}
+\setbeamerfont*{itemize/enumerate subsubbody}{parent=itemize/enumerate body}
+
+\setbeamersize{text margin left=15pt}
+\setbeamersize{text margin right=15pt}
+
+\renewcommand\kanjifamilydefault{\gtdefault}
+\renewcommand\familydefault{\sfdefault}
+
+% use color in verbatim environment
+\usepackage{fancyvrb}
+\usepackage{color}
+\newcommand{\vrbblue}{\textcolor{RKblue}}
+\newcommand{\vrbred}{\textcolor{RKred}}
+
+
+%-----------------------------------------------------------------------
+% tcolorbox
+%
+\usepackage{tcolorbox}
+% These options will be applied to all `tcolorboxes`
+%\tcbuselibrary{skins}
+\tcbset{%
+  noparskip,
+  colback=gray!10, %background color of the box
+  colframe=gray!40, %color of frame and title background
+  coltitle=black, %color of title text 
+  coltext=black, %color of body text
+  fonttitle=\bfseries,
+  sharp corners,
+  % margins
+  left=4pt, right=4pt,
+  % special cases
+  alert/.style={coltitle=white, 
+                  colframe=RKred,
+                  colback=red!5!white},
+  theorem/.style={coltitle=white, 
+                  colframe=RKblue,
+                  colback=RKblue!5!white},
+  example/.style={coltitle=white,
+                  colframe=RKgreen,
+                  colback=green!5!white},
+}
+
+%\usepackage{helvet}
+
+%-----------------------------------------------------------------------
+% titlepage
+%-----------------------------------------------------------------------
+% 
+\usetikzlibrary{external}
+\setbeamerfont{title}{size=\huge,family=\gtfamily,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large,family=\rmfamily,shape=\itshape}
+\setbeamerfont{author}{size=\large,shape=\scshape,family=\gtfamily,series=\bfseries}
+\setbeamerfont{institute}{size=\normalsize,family=\rmfamily}
+\setbeamerfont{date}{size=\small,shape=\slshape}
+%...Taken from metropolis theme @2021-06-03
+\setbeamertemplate{title page}{
+  \begin{minipage}[b][\paperheight]{\textwidth}
+    \ifx\inserttitlegraphic\@empty\else\usebeamertemplate*{title graphic}\fi
+    \vfill%
+    \ifx\inserttitle\@empty\else\usebeamertemplate*{title}\fi
+    \ifx\insertsubtitle\@empty\else\usebeamertemplate*{subtitle}\fi
+    \usebeamertemplate*{title separator}
+    \ifx\beamer@shortauthor\@empty\else\usebeamertemplate*{author}\fi
+    \ifx\insertinstitute\@empty\else\usebeamertemplate*{institute}\fi
+    \ifx\insertdate\@empty\else\usebeamertemplate*{date}\fi
+    \vfill
+    \vspace*{1mm}
+  \end{minipage}
+}
+\def\maketitle{%
+  \ifbeamer@inframe
+    \titlepage
+  \else
+    \frame[plain,noframenumbering]{\titlepage}
+  \fi
+}
+\def\titlepage{%
+  \usebeamertemplate{title page}
+}
+\setbeamertemplate{title graphic}{
+  \vbox to 0pt {
+    \vspace*{2em}
+    \inserttitlegraphic%
+  }%
+  \nointerlineskip%
+}
+\setbeamertemplate{title}{
+  \raggedright%
+  \linespread{1.0}%
+  \textcolor{RKblue}{\inserttitle}%
+  \par%
+  \vspace*{0.5em}
+}
+\setbeamertemplate{subtitle}{
+  \raggedright%
+  \textcolor{RKblue}{\insertsubtitle}%
+  \par%
+  \vspace*{0.5em}
+}
+\setbeamertemplate{title separator}{
+  \tikzexternaldisable%
+  \begin{tikzpicture}
+   \fill[lightgray] (0,0) rectangle (\textwidth, 0.8pt);
+  \end{tikzpicture}%
+  \tikzexternalenable%
+  \par%
+}
+\setbeamertemplate{author}{
+  \vspace*{2em}
+  \insertauthor%
+  \par%
+  \vspace*{0.25em}
+}
+\setbeamertemplate{institute}{
+  \vspace*{3mm}
+  \insertinstitute%
+  \par%
+}
+\setbeamertemplate{date}{
+  \vspace*{10mm}
+  \insertdate%
+  \par%
+}
+
+%-----------------------------------------------------------------------
+% normal page
+%
+\setbeamerfont{frametitle}{size=\Large,family=\gtfamily,series=\bfseries}
+\setbeamerfont{alerted text}{series=\bfseries}
+\setbeamerfont{structure}{series=\bfseries}
+
+%-----------------------------------------------------------------------
+% footer
+\setbeamerfont{author in head/foot}{size=\footnotesize,family=\gtfamily}
+\setbeamerfont{title in head/foot}{size=\footnotesize,family=\gtfamily}
+\setbeamerfont{date in head/foot}{size=\footnotesize,family=\gtfamily}
+\makeatletter
+\defbeamertemplate*{footline}{RK theme}
+{
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=4ex,dp=1ex,center]{author in head/foot}%
+    \usebeamerfont{author in head/foot}\insertshortauthor\expandafter\beamer@ifempty\expandafter{\beamer@shortinstitute}{}{~~(\insertshortinstitute)}
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=4ex,dp=1ex,center]{title in head/foot}%
+    \usebeamerfont{title in head/foot}\insertshorttitle
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=4ex,dp=1ex,right]{date in head/foot}%
+    \usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{2em}
+\insertframenumber{}/\inserttotalframenumber\hspace*{2ex} 
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+\makeatother
