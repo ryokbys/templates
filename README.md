@@ -1,14 +1,16 @@
 ---
 creator: Ryo KOBAYASHI
 description: Template of README.md file for a project page.
-date: YYYY-MM-DD
-sources:
-- /path/to/data/dir1
-- /path/to/data/dir2
-contents:
-- file: dump_*
-  description: Meaning of the files.
-...
+date: 2025-09-01
+---
 
-# Further information in free format
+# My personal template files.
 
+This repo is just a set of my personal templates...
+
+## Install
+
+Git clone this repo to my home directory.
+```shell
+git clone https://github.com/ryokbys/templates.git ~/templates
+```
