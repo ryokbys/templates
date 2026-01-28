@@ -2,9 +2,9 @@
  amsmath,amssymb,
  aps,
  prb,
- reprint,
+ %reprint,
  %preprint,
- %twocolumn,
+ twocolumn,
  superscriptaddress, 
  showpacs,
 ]{revtex4-2}
@@ -28,16 +28,26 @@
 \begin{document}
 
 %-----AUTHORS
-\author{Ryo Kobayashi}
-\email{kobayashi.ryo@nitech.ac.jp}
+\author{1st author}
+\email{1st_author@email.ac.jp}
 \affiliation{Department of Physical Science and Engineering, Nagoya Institute of Technology, Gokiso-cho, Showa-ku, Nagoya 466-8555, Japan}
+
+\author{2nd author}
+%\email{2nd_author@email.ac.jp}
+%\affiliation{Department of Physical Science and Engineering, Nagoya Institute of Technology, Gokiso-cho, Showa-ku, Nagoya 466-8555, Japan}
+
+\author{3rd author}
+%\email{}
+\affiliation{Department of Applied Ceramics, Nagoya Institute of Technology, Gokiso-cho, Showa-ku, Nagoya 466-8555, Japan}
 
 %-----TITLE
 \title{Titile of this journal paper}
 
 %-----ABSTRACT
 \begin{abstract}
- Abstract of this journal paper.
+ Physical Review系ジャーナル論文用の\LaTeX テンプレートファイル．
+ このファイルを改変していくことで，コンパイルが通り，Physical Review用の原稿を作成することができる．
+ \LaTeX でどのように書くかという技術的なことしか書かれていない．
 \end{abstract}
 
 %-----PACS number
@@ -53,6 +63,13 @@
 
  \section{Introduction}\label{sec:intro}
 
+ ドラフト段階では，文書のはじめのオプションで\verb|preprint|のコメント外して大きなフォントで１段組みのフォーマットとすると，自分が読みやすいかもしれない．
+ \verb|reprint|や\verb|twocolumn|のコメントを外すと，２段組になったりフォントが小さくなったりする．
+ 論文提出時は\verb|preprint|で提出する．
+ 
+ よく使うコマンドなどは，\verb|preambles.tex|ファイルに記載する．
+ 例えば，\verb|\mathrm{}|コマンドが\verb|\mr{}|のように定義されている．
+ 
  %%% [広い観点からの研究の位置づけ]
 
  %%% [少し狭い範囲]
@@ -62,27 +79,30 @@
  %%% [本研究の主張と本論文の構成]
 
  \section{Method}\label{sec:method}
+ 従来はIMRaD (Intro, Method, Results, and Discussion)というスタイルが主流だったが，
+ 近年はMethodはConclusionの後に持ってくるスタイルが流行している．
 
   \subsection{Method 1}\label{sec:method-1}
-
-  \subsection{Method 2}\label{sec:method-2}
-
+  セクションや図にラベル（\verb|\label{sec:method}|など）を付けておいて，第~\ref{sec:method}章のように自動で番号を振ってくれるようにする．
+  順番が入れ替わっても自動で番号を変更してもらうようにするため．
  
  \section{Results}\label{sec:results}
 
   \subsection{Result 1}\label{sec:result-1}
 
+  \subsection{Result 2}\label{sec:result-2}
 
-  \begin{figure}[tbp]
+
+  \begin{figure}[htbp]
    \centering
-   \includegraphics[keepaspectratio,width=.4\textwidth]{./figs/some_figure.pdf}
+   \includegraphics[keepaspectratio,width=.4\textwidth]{./fig01}
    \caption{Figure caption shoud be placed below the figure.}
    \label{fig:some}
   \end{figure}
 
 
   \begin{table*}[tb]
-   \caption{Caption of a table should be placed above the table.}
+   \caption{表のスタイルは雑誌によって異なるのでそれに合わせて改変する必要がある．}
    \begin{tabular*}{.8\textwidth}{@{\extracolsep{\fill} }lllll}
     \toprule
     Al                  & Exp/{\itshape ab initio} & Jelinek & Kim & NN \\
@@ -98,6 +118,8 @@
  Conclusion of this work should be drawn here.
  
  \section*{Acknowledgement}
+ Funding情報，利用したスパコン，著者じゃないけど議論した人への謝辞など．
+ Ovitoなどの可視化ソフトもここに書くことも多い．
 
  % \input{refs.tex}
  \bibliographystyle{apsrev}
